@@ -1,13 +1,23 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Custom base styles for the dark theme */
+@layer base {
+  html {
+    scroll-behavior: smooth; /* Enables smooth scrolling for anchor links */
+  }
+  body {
+    background-color: theme('colors.dark-bg-primary'); /* Use our custom dark background color */
+    color: theme('colors.dark-text-light');            /* Use our custom light text color */
+    @apply font-sans; /* Apply Tailwind's default sans-serif font */
+  }
+  /* Optional: Adjust heading colors if needed globally */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-dark-text-lighter; /* Make headings slightly lighter by default */
+  }
+  /* Ensure links also fit the theme */
+  a {
+    @apply text-accent-teal hover:text-accent-pink transition-colors duration-300;
+  }
 }
